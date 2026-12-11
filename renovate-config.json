@@ -153,21 +153,18 @@
     {
       "matchManagers": ["mise"],
       "matchDepNames": ["go"],
-      "matchFileNames": [".mise/config.toml"],
       "groupName": "Go toolchain",
       "groupSlug": "go-toolchain"
     },
     {
       "matchManagers": ["mise"],
       "matchDepNames": ["rust"],
-      "matchFileNames": [".mise/config.toml"],
       "groupName": "Rust toolchain",
       "groupSlug": "rust-toolchain"
     },
     {
       "matchManagers": ["mise"],
       "matchDepNames": ["node"],
-      "matchFileNames": [".mise/config.toml"],
       "groupName": "Node toolchain",
       "groupSlug": "node-toolchain"
     },
