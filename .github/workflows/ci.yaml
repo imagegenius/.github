@@ -78,12 +78,8 @@ jobs:
     timeout-minutes: 15
     permissions: {}
     steps:
-      - name: Any jobs failed?
-        if: ${{ contains(needs.*.result, 'failure') }}
-        run: |
-          exit 1
-
-      - name: All jobs passed or skipped?
-        if: ${{ !(contains(needs.*.result, 'failure')) }}
-        run: |
-          echo "All jobs passed or skipped" && echo "${{ toJSON(needs.*.result) }}"
+      - name: Check required jobs
+        env:
+          VALIDATE: ${{ needs.validate.result }}
+          LINT: ${{ needs.workflow-lint.result }}
+        run: test "$VALIDATE" = success && test "$LINT" = success
