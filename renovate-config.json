@@ -51,7 +51,7 @@
     {
       "matchUpdateTypes": ["major"],
       "semanticCommitType": "feat",
-      "commitMessageExtra": "({{currentVersion}} → {{newVersion}})"
+      "commitMessageExtra": "to {{prettyNewMajor}}"
     },
     {
       "matchUpdateTypes": ["minor"],
