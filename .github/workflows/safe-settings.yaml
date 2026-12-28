@@ -50,7 +50,7 @@ jobs:
           path: ${{ env.SAFE_SETTINGS_DIR }}
           persist-credentials: false
 
-      - name: Set up mise
+      - name: Setup Mise
         uses: jdx/mise-action@c722c743dbd892aaee8cd40b27c07c71f159aa28 # v5.7.0
         with:
           experimental: true
@@ -60,7 +60,7 @@ jobs:
         working-directory: ${{ env.SAFE_SETTINGS_DIR }}
         run: npm ci
 
-      - name: Run safe-settings full-sync
+      - name: Sync Settings
         working-directory: ${{ env.SAFE_SETTINGS_DIR }}
         env:
           GH_ORG: ${{ github.repository_owner }}
