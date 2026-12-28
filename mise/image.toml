@@ -1,0 +1,16 @@
+[local-build]
+shell = "sh -ec"
+run = '''
+metadata=$(mktemp)
+trap 'rm -f "$metadata"' EXIT
+docker buildx bake --no-cache --metadata-file "$metadata" --load image-local
+image=$(jq -er '."image-local"."image.name" | sub("^docker.io/library/"; "")' "$metadata")
+TEST_IMAGE="$image" go test -v ./tests/...
+'''
+
+[remote-build]
+usage = '''
+flag "--release" help="Publish the image"
+'''
+shell = "sh -ec"
+run = 'gh workflow run release.yaml -f release="${usage_release:-false}"'
