@@ -13,8 +13,11 @@ node = "26.15.1"
 shellcheck = "0.12.0"
 
 [tasks.validate]
-description = "Validate Renovate configuration"
-run = "renovate-config-validator --strict --no-global renovate-config.json .renovaterc.json5"
+env.MISE_TRUSTED_CONFIG_PATHS = "{{ config_root }}/tests"
+run = [
+  "renovate-config-validator --strict --no-global renovate-config.json .renovaterc.json5",
+  "mise -C tests/mise tasks validate local-build remote-build",
+]
 
 [hooks]
 postinstall = "lefthook install"
